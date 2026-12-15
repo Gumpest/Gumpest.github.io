@@ -1,606 +1,731 @@
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0, minimum-scale=0.2">
-
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="bootstrap.min.css">
-    <script>var clicky_site_ids = clicky_site_ids || []; clicky_site_ids.push(101296995);</script>
-    <script async src="//static.getclicky.com/js"></script>    
-
-    <script>
-        try{
-            if (window.screen.width < 700) {
-                setActiveStyleSheet("jemdoc_mobile.css"); 
-            } 
-            else if(/iPad/i.test(navigator.userAgent)){ 
-                setActiveStyleSheet("jemdoc.css"); 
-            } 
-            else{
-                setActiveStyleSheet("jemdoc.css"); 
-            } 
-        } 
-        catch(e){} 
-
-        function setActiveStyleSheet(filename){
-            document.write("<link href="+filename+" rel=stylesheet>");
-        }
-
-        function checkFilter(type, li) {
-            if (type == "All") {
-                return true
-            }
-            else if (type == "First-authored") {
-                res = li.getAttribute("first_authored")
-                return res
-            }
-            else {
-                cate = li.getAttribute("category")
-                if (!cate) {
-                    return false
-                }
-                items = cate.split(',')
-                for (j = 0; j < items.length; j++) {
-                    console.log(items[j])
-                    if (type.toUpperCase() == items[j].toUpperCase()) {
-                        return true
-                    }
-                }
-                return false
-            }
-        }
-
-        function filterPub(type) {
-            ul = document.getElementById("publications")
-            li = ul.getElementsByTagName("li")
-            for (i = 0; i < li.length; i++) {
-                if (!checkFilter(type, li[i])) {
-                    li[i].style.display = "none";
-                }
-                else {
-                    li[i].style.display = ""
-                }
-            }
-            // change the button color
-            bts = document.getElementsByClassName("filter")
-            for (k = 0; k < bts.length; k++) {
-                if (bts[k].textContent == type) {
-                    bts[k].style.setProperty("--color", "#000")
-                    bts[k].style.setProperty("--border", "#000")
-                    // bts[k].style.color = "#000"
-                }
-                else {
-                    bts[k].style.setProperty("--color", "#a0a0a0")
-                    bts[k].style.setProperty("--border", "#d3d3d3")
-                    // bts[k].style.color = "#a0a0a0"
-                }
-            }
-        }
-
-    </script>
-
-    <script>
-        // import data from './bibtex.json' assert { type: 'json' };
-
-        function getBibTex(key) {
-            prompt("You can copy the text manually.", data[key]);
-        }
-    </script>
-
-    <link rel="shortcut icon" href="fig/pku.png">
-    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-    <meta name="keywords" content="Yuan Zhang, 张袁, Alibaba DAMO, Peking University, PKU, Hohai University, HHU">
-    <meta name="description" content="Homepage of Yuan Zhang">
-    <!-- <link rel="stylesheet" href="jemdoc.css" type="text/css" />
-    <link rel="stylesheet" media="screen and (max-width:700px)" href="jemdoc_mobile.css" type="text/css" />
-    <link rel="stylesheet" media="screen and (max-width:700px)" href="jemdoc.css" type="text/css" /> -->
-    <title>Homepage of Yuan Zhang</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage of Yuan Zhang</title>
+  <meta name="keywords" content="Yuan Zhang, 张袁, Peking University, PKU, CFCS, Efficient AI, Multimodal LLM, RuleZero, SparseVLM, FreeKD, ByteDance Seed, Alibaba DAMO, UC Berkeley BAIR" />
+  <meta name="description" content="Academic homepage of Yuan Zhang, Ph.D. Candidate at CFCS, Peking University. Research on Efficient AI, Self-Play, and Multimodal Large Language Models." />
+  <link rel="shortcut icon" href="fig/pku.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,600,700|Google+Sans+Text:400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=11" />
+  <script>var clicky_site_ids = clicky_site_ids || []; clicky_site_ids.push(101296995);</script>
+  <script async src="//static.getclicky.com/js"></script>
 </head>
-
 <body>
-    <div id="layout-content" style="margin-top:40px">
-        <table>
-            <tbody>
-                <tr>
-                    <td width="60%" class="tdw" border="0">
-                        <h1>Yuan Zhang</h1>
-                        <p>
-                            Ph.D. Candidate <br>
-
-			    Center on Frontiers of Computing Studies, Peking University
-                        </p>
-                        <p>
-                            Email: <a href="mailto:zhangyuan@alumni.pku.edu.cn"> zhangyuan [at] alumni.pku.edu.cn</a>
-                        </p>
-                        <p>
-                            <a href="https://github.com/Gumpest"><img src="fig/github.png" class="icon"></a>&nbsp;&nbsp;
-                            <a href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en"><img src="fig/google_scholar.png" class="icon"></a>&nbsp;&nbsp;
-			    <a href="https://x.com/YuanZhang_PKU"><img src="fig/X.png" class="icon"></a>
-                        </p>
-				<td width="15%">
-				    <img src="fig/zy4.jpg"
-				         width="95%"
-				         style="margin-top:-35px;">
-				</td>
-			        
-				<tr>
-			</tbody>
-		</table>
-
-<h2 style="margin-top: -1em;">Biography</h2>
-<p>
-    <div style="text-align:justify"> 
-	Yuan Zhang is a Ph.D. candidate at <a href="https://cfcs.pku.edu.cn/english/" target="_blank">CFCS, Peking University</a>, 
-    advised by Prof. <a href="https://idm.pku.edu.cn/en/info/1009/1051.htm" target="_blank">Shanghang Zhang</a> 
-    and Prof. <a href="https://www.kuancheng88.com/" target="_blank">Kuan Cheng</a>. Previously, he received his M.Eng. degree from 
-    <a href="https://english.pku.edu.cn/" target="_blank">Peking University</a> and B.Eng. degree from 
-	<a href="https://en.hhu.edu.cn/" target="_blank">Hohai University</a>. 
-	He used to intern at SenseTime Research, Alibaba (DAMO Academy), ByteDance (Seed Foundation Model), and UC Berkeley (BAIR). <br />
-	    
+  <!-- Sticky Minimal Topbar -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span>Yuan Zhang</span>
+        <span class="brand-cn">张袁</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#preprints">Preprints</a>
+          <a href="#publications">Publications</a>
+          <a href="#experience">Experience</a>
+          <a href="#services">Services</a>
+          <a href="#awards">Awards</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
     </div>
-</p>
-<p>His major research interests lie within efficient machine learning algorithms, like
-	<ul>
-		<li style="margin-top: 0.2em">Efficient AI (KD, Pruning, Quantization, Data Selection, Self-Play)</li>
-		<li style="margin-top: 0.2em">Multimodal Large Language Model</li>
-	</ul>
-</p>
+  </header>
 
-<!-- <h2 style="margin-top: -1em;">Education</h2>
-	    
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://english.pku.edu.cn/">Peking University (PKU)</a>, Beijing, China</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Ph.D. Candidate.</a>
-					  <br> Sep. 2024 – Jun. 2028 </br>
-				    </div>	
-				</div>
-				<ul>
-				    <li style="margin-top: 0.3em">
-					Rank: 5/52 
-				    </li>
-				    <li style="margin-top: 0.3em">
-					Research: Efficiency for Multimodal Large Language Model
-				    </li>
-				</ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/pku.png' width="60">
-			</td>
-		</tr>
-	</tbody>
-</table>
+  <main class="container">
+    <!-- HERO & BIOGRAPHY -->
+    <section class="hero" id="about">
+      <div class="profile-card">
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h1 class="profile-name">Yuan Zhang</h1>
+            <span class="profile-cn">张袁</span>
+          </div>
+          <p class="profile-role">
+            Ph.D. Candidate<br />
+            Center on Frontiers of Computing Studies (<a href="https://cfcs.pku.edu.cn/english/" target="_blank" rel="noopener">CFCS</a>), Peking University
+          </p>
+          <div class="profile-email">
+            <span class="mono">zhangyuan [at] alumni.pku.edu.cn</span>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy</button>
+          </div>
 
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://english.pku.edu.cn/">Peking University (PKU)</a>, Beijing, China</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Master Degree.</a>
-					  <br> Sep. 2020 – Jun. 2023 </br>
-				    </div>	
-				</div>
-				<ul>
-				    <li style="margin-top: 0.3em">
-					Rank: 3/110
-				    </li>
-				    <li style="margin-top: 0.3em">
-					National Scholarship of China
-				    </li>
-				</ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/pku.png' width="60">
-			</td>
-		</tr>
-	</tbody>
-</table>
-
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://en.hhu.edu.cn/">Hohai University (HHU)</a>, Nanjing, China</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Bachelor Degree.</a>
-					  <br> Sep. 2016 – Jun. 2020 </br>
-				    </div>	
-				</div>
-				<ul>
-				    <li style="margin-top: 0.3em">
-					Rank: 1/112
-				    </li>
-				    <li style="margin-top: 0.3em">
-					National Scholarship of China
-				    </li>
-				</ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/hhu.png' width="60">
-			</td>
-		</tr>
-	</tbody>
-</table> -->
-	    
-<h2 style="margin-top: -1em;">Publications</h2>
-First-author: <venue>T-PAMI</venue> ×2, <venue>NeurIPS</venue> ×1, <venue>ICML</venue> ×1, <venue>CVPR</venue> ×1, <venue>ECCV</venue> ×1, <venue>ACM MM</venue> ×2
-<br><br>
-
-<button class="filter" type="button" onclick="filterPub('All')" style="--color: #000; --border: #000">All (12)</button>&nbsp;
-<button class="filter" type="button" onclick="filterPub('First-authored')">First author (8)</button>&nbsp;
-<button class="filter" type="button" onclick="filterPub('KD')">Knowledge distillation (7)</button>&nbsp;
-<button class="filter" type="button" onclick="filterPub('VLM')">Vision language model (7)</button>&nbsp;
-
-<ul id="publications">
-    <li first_authored=true category="VLM">
-        <venue>J1</venue><pt>SparseVLM+: Visual Token Sparsification with Improved Text-Visual Attention Pattern</pt><br>
-        <b>Yuan Zhang</b><g>, Junpeng Ma, Qizhe Zhang, Chun-Kai Fan, Wenzhao Zheng, Kuan Cheng, Jiwen Lu, Shanghang Zhang</g> <br/>
-        <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> (<b>T-PAMI</b>), 2026.
-        <p>
-            <a href="https://www.researchgate.net/publication/398766915_SparseVLM_Visual_Token_Sparsification_with_Improved_Text-Visual_Attention_Pattern" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-            <a href="https://github.com/Gumpest/SparseVLMs" class="button-59">Code</a>
-        </p>
-	</li>
-    <li first_authored=true category="KD">
-        <venue>J2</venue><pt>FreeKD+: A Frequency Knowledge Distillation Framework for Dense Prediction</pt><br>
-        <b>Yuan Zhang</b><g>, Tao Huang, Gaole Dai, Jiaming Liu, Wenzhao Zheng, Jiwen Lu, Shanghang Zhang</g><br />
-        <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> (<b>T-PAMI</b>), 2026.
-        <p>
-            <a href="https://arxiv.org/pdf/2311.12079.pdf" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-	    	<a href="https://github.com/Gumpest/FreeKD" class="button-59">Code</a>
-        </p>
-    </li>
-    <li first_authored=true category="VLM">
-        <venue>C1</venue><pt>ZoomV: Temporal Zoom-in for Efficient Long Video Understanding</pt><br>
-        <b>Yuan Zhang</b><g>, Junwen Pan, Rui Zhang, Xin Wan, Qizhe Zhang, Ming Lu, Qi She, Shanghang Zhang</g> <br/>
-        <em>ACM International Conference on Multimedia</em> (<b>ACM MM</b>), 2026.
-        <p>
-            <a href="https://arxiv.org/pdf/2504.01407" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-        </p>
-    </li> 
-    <li first_authored=true category="VLM">
-        <venue>C2</venue><pt>AutoV: Loss-Oriented Ranking for Visual Prompt Retrieval in LVLMs</pt><br>
-        <b>Yuan Zhang</b><g>, Chun-Kai Fan, Sicheng Yu, Junwen Pan, Tao Huang, Ming Lu, Kuan Cheng, Qi She, Shanghang Zhang</g> <br/>
-        <em>European Conference on Computer Vision</em> (<b>ECCV</b>), 2026.
-        <p>
-            <a href="https://www.arxiv.org/pdf/2506.16112" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-			<a href="https://github.com/Gumpest/AutoV" class="button-59">Code</a>
-        </p>
-    </li> 
-    <li first_authored=true category="VLM">
-        <venue>C3</venue><pt>SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference</pt><br>
-	  <b>Yuan Zhang</b><g>, ChunKai Fan, Junpeng Ma, and</g>
-	  <span class="more-authors"
-	        data-short="7 more authors,"
-	        data-full="Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer,"
-			data-expanded="false"
-	        onclick="toggleAuthors(this)"
-	        title="click to view more authors"
-	        style="cursor:pointer; color:#6c757d;">
-	    7 more authors,
-	  </span> <g>Shanghang Zhang</g>
-	  <br>
-        <em>International Conference on Machine Learning</em> (<b>ICML</b>), 2025.
-        <p>
-            <a href="https://arxiv.org/pdf/2410.04417" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-            <a href="https://github.com/Gumpest/SparseVLMs" class="button-59">Code</a>
-	    <a href="https://news.panasonic.com/global/zh-CHS/press/en250704-2" class="button-59">Panasonic Press</a>
-        </p>
-    </li>
-    <li first_authored=true category="VLM">
-        <venue>C4</venue><pt>Unveiling the Tapestry of Consistency in Large Vision-Language Models</pt><br>
-	<b>Yuan Zhang</b><g>, Fei Xiao, Tao Huang, and</g>
-	  <span class="more-authors"
-	        data-short="6 more authors,"
-	        data-full="Chunkai Fan, Hongyuan Dong, Jiawen Li, Jiacong Wang, Kuan Cheng, Shanghang Zhang,"
-	        onclick="toggleAuthors(this)"
-	        title="click to view more authors"
-	        style="cursor:pointer; color:#6c757d;">
-	    6 more authors,
-	  </span> <g>Haoyuan Guo</g>
-	  <br>
-		
-        <em>Advances in Neural Information Processing Systems</em> (<b>NeurIPS</b>), 2024.
-        <p>
-            <a href="https://arxiv.org/abs/2405.14156" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-            <a href="https://github.com/foundation-multimodal-models/ConBench" class="button-59">Code</a>
-	    <a href="https://www.bilibili.com/video/BV1E6mtYTEzu/" class="button-59">Video</a>
-	    <a href="https://seed.bytedance.com/en/public_papers/unveiling-the-tapestry-of-consistency-in-large-vision-language-models?view_from=research" class="button-59">ByteDance Seed Press</a>
-        </p>
-    </li>
-    <li first_authored=true category="KD">
-        <venue>C5</venue><pt>FreeKD: Knowledge Distillation via Semantic Frequency Prompt</pt><br>
-        <b>Yuan Zhang</b><g>, Tao Huang, Jiaming Liu, Tao Jiang, Kuan Cheng, Shanghang Zhang</g><br />
-        <em>Computer Vision and Pattern Recognition</em> (<b>CVPR</b>), 2024.</em>
-        <p>
-            <a href="https://arxiv.org/pdf/2311.12079.pdf" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-	    <a href="https://github.com/Gumpest/FreeKD" class="button-59">Code</a>
-        </p>
-    </li>
-    <li first_authored=true category="KD">
-        <venue>C6</venue><pt>Avatar Knowledge Distillation: Self-ensemble Teacher Paradigm with Uncertainty</pt><br>
-        <b>Yuan Zhang</b><g>, Weihua Chen, Yichen Lu, Tao Huang, Xiuyu Sun, Jian Cao</g><br>
-        <em>ACM International Conference on Multimedia</em> (<b>ACM MM</b>), 2023.
-        <p>
-		<a href="https://dl.acm.org/doi/pdf/10.1145/3581783.3611788" class="button-59">PDF</a>
-		<a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=9322121606680381236" class="button-59">Bib</a>
-		<a class="button-59" href="https://github.com/Gumpest/AvatarKD">Code</a>
-		<a href="https://youtu.be/gzBE7ZdvJiM" class="button-59">Video</a>
-        </p>
-    </li>
-    <li category="KD">
-	<venue>C7</venue><pt>Masked Distillation with Receptive Tokens</pt><br>
-	<g>Tao Huang*,</g> <b>Yuan Zhang*</b><g>, Shan You, Fei Wang, Chen Qian, Jian Cao, Chang Xu</g><br>
-	<em>International Conference on Learning Representations</em> (<b>ICLR</b>), 2023.</em>
-	<p>
-		<a class="button-59" href="https://arxiv.org/abs/2205.14589">PDF</a>
-		<button class="button-59" onclick="getBibTex('huang2023masked')">Bib</button>
-		<a class="button-59" href="https://github.com/hunto/MasKD">Code</a>
-		<a href="https://www.bilibili.com/video/BV1LM411T7rA" class="button-59">Video</a>
-	</p>
-    </li>
-    <li VLM=true category="KD,VLM">
-        <venue>C8</venue><pt>Distilling Cross-Modal Knowledge via Feature Disentanglement</pt><br>
-        <g>Junhong Liu,</g> <b>Yuan Zhang</b><g>, Tao Huang, Wenchao Xu, Renyu Yang</g><br />
-        <em>AAAI Conference on Artificial Intelligence</em> (<b>AAAI</b>), 2025.</em>
-        <p>
-            <a href="https://arxiv.org/pdf/2511.19887" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-	    <a href="https://github.com/Johumliu/FD-CMKD" class="button-59">Code</a>
-        </p>
-    </li>
-    <li VLM=true category="KD,VLM">
-        <venue>C9</venue><pt>MoVE-KD: Knowledge Distillation for VLMs with Mixture of Visual Encoders</pt><br>
-        <g>Jiajun Cao,</g> <b>Yuan Zhang</b><g>, Tao Huang, Ming Lu, Qizhe Zhang, Ruichuan An, Ningning Ma, Shanghang Zhang</g><br />
-        <em>Computer Vision and Pattern Recognition</em> (<b>CVPR</b>), 2025.</em>
-        <p>
-            <a href="https://arxiv.org/pdf/2501.01709" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-	    <a href="https://github.com/hey-cjj/MoVE-KD" class="button-59">Code</a>
-        </p>
-    </li>
-    <li category="KD">
-        <venue>C10</venue><pt>Knowledge Diffusion for Distillation</pt><br>
-        <g>Tao Huang,</g> <b>Yuan Zhang</b><g>, Mingkai Zheng, Shan You, Fei Wang, Chen Qian, Chang Xu</g><br />
-        <em>Advances in Neural Information Processing Systems</em> (<b>NeurIPS</b>), 2023.
-        <p>
-            <a href="https://arxiv.org/abs/2305.15712" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=4615443208731882220" class="button-59">Bib</a>
-            <a href="https://github.com/hunto/DiffKD" class="button-59">Code</a>
-        </p>
-    </li>
-
-</ul>
-
-<h2 style="margin-top: -1em;">Manuscripts</h2>
-<ul>
-    <!-- <li>
-        <venue>arXiv</venue><pt>ChainV: Atomic Visual Hints Make Multimodal Reasoning Shorter and Better</pt><br>
-        <b>Yuan Zhang</b><g>, Ming Lu, Junwen Pan, Tao Huang, Kuan Cheng, Qi She, Shanghang Zhang</g> <br/>
-        <em>arXiv preprint arXiv:2511.17106 (2025).</em>
-        <p>
-            <a href="https://arxiv.org/pdf/2511.17106" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-        </p>
-    </li>
-	-->
-    <li>
-        <venue>arXiv</venue><pt>DAMO-YOLO: A Report on Real-Time Object Detection Design</pt><br>
-        <g>Xianzhe Xu*, Yiqi Jiang*, Weihua Chen*, Yilun Huang*, </g><b>Yuan Zhang*</b><g>, Xiuyu Sun</g> <br />
-        <em>arXiv preprint arXiv:2211.15444 (2022).</em>
-        <p>
-            <a href="https://arxiv.org/pdf/2211.15444.pdf" class="button-59">PDF</a>
-            <a href="https://scholar.google.com/scholar?oi=bibs&hl=en&cluster=13876321258274905912" class="button-59">Bib</a>
-            <a href="https://github.com/tinyvision/DAMO-YOLO" class="button-59">Code</a>
-	    <a href="https://www.bilibili.com/video/BV1hW4y1g7za/" class="button-59">Video</a>
-        </p>
-    </li>
-</ul>
-
-
-<h2 style="margin-top: -1em;">Research Experience</h2>
-	    
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://bair.berkeley.edu/"> Berkeley Artificial Intelligence Research Lab (BAIR)</a>, California, USA</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Remote Research Intern  (Advisor: <a href="https://wzzheng.net/">Wenzhao Zheng</a>). </a>
-					  <br> Sep. 2024 – Dec. 2024 </br>
-				    </div>	
-				</div>
-			        <ul>
-			            <li style="margin-top: 0.3em">
-			                Topic: efficiency of LVLMs
-			            </li>
-			        </ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/BAIR_Logo_BlueType_Tag.png' width="85">
-			</td>
-		</tr>
-	</tbody>
-</table>
-	    
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://team.doubao.com/en/">ByteDance Seed Foundation Model</a>, Beijing, China</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Research Intern (Advisor: Xun Zhou). </a>
-					  <br> Jul. 2023 – Jul. 2024, Jan. 2025 – Now </br>
-				    </div>	
-				</div>
-			        <ul>
-			            <li style="margin-top: 0.3em">
-			                Topic: consistency of LVLMs
-			            </li>
-			        </ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/seed.jpg' width="180">
-			</td>
-		</tr>
-	</tbody>
-</table>
-
-<table style="margin-top: 0em;" width="100%" align="center" border="0" cellpadding="5">
-	<tbody>
-		<tr>
-			<td width="75%" valign="middle">
-				<papertitle><a href="https://damo.alibaba.com/?lang=en">Alibaba DAMO Academy</a>, Beijing, China</papertitle>
-				<div style="display: flex; justify-content: space-between; font-style: italic;">
-				    <div> Research Intern  (Advisor: <a href="https://scholar.google.com/citations?user=pc57Xd4AAAAJ&hl=en">Xiuyu Sun</a>). </a>
-					  <br> Jun. 2022 – Feb. 2023 </br>
-				    </div>	
-				</div>
-			        <ul>
-			            <li style="margin-top: 0.3em">
-			                Topic: knowledge distillation
-			            </li>
-			        </ul>
-				</td>
-				<td align="center" style="padding:2px 20px;width:25%;vertical-align:middle"><img src='fig/DAMO.png' width="107">
-			</td>
-		</tr>
-	</tbody>
-</table>
-
-<h2 style="margin-top: -1em;">Academic Services</h2>
-<b>Reviewer for Conferences:</b>
-<ul>
-	<li style="margin-top: 0.2em">
-	    (2024) CVPR, ECCV, ACM MM, NeurIPS
-	</li>
-	<li style="margin-top: 0.2em">
-	    (2025) ICLR, AISTATS, CVPR, ICML, ICCV, NeurIPS
-	</li>
-	<li style="margin-top: 0.2em">
-	    (2026) WACV, AAAI, AISTATS, ICLR, CVPR, ICML, ECCV, NeurIPS
-	</li>
-	<li style="margin-top: 0.2em">
-	    (2027) WACV, AAAI, AISTATS, ICLR, CVPR, ICML
-	</li>
-</ul>
-
-<b>Reviewer for Journals:</b>
-<ul>
-    <li style="margin-top: 0.2em">
-        T-PAMI | IJCV | T-IP | T-MLR | PR | T-MM | T-CSVT | T-NNLS | T-oN | IMAVIS
-    </li>
-</ul>
-
-<h2 style="margin-top: -1em;">Awards and Honor</h2>
-<ul>
-	<li>
-        Hunyuan Fellowship, Tencent / 混元学者, 中国电子学会-腾讯博士生科研激励计划 <br>
-        <div style="display: flex; justify-content: space-between; font-style: italic;">
-	    <div>Ph.D. period (¥ 100,000).</div>	
-            <div style="margin-right: 2px;">July 2026</div>
+          <div class="social-row">
+            <a class="social-pill" href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+              <span>Google Scholar</span>
+            </a>
+            <a class="social-pill" href="https://github.com/Gumpest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social-pill" href="https://x.com/YuanZhang_PKU" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X / Twitter</span>
+            </a>
+          </div>
         </div>
-	</li>
-	<li>
-        Baidu Scholarship, Baidu / 百度奖学金 <br>
-        <div style="display: flex; justify-content: space-between; font-style: italic;">
-	    <div>Ph.D. period (¥ 20,000).</div>	
-            <div style="margin-right: 2px;">Sep. 2026</div>
-        </div>
-	</li>
-	<li>
-        Tencent Scholarship, Tencent / 腾讯奖学金 <br>
-        <div style="display: flex; justify-content: space-between; font-style: italic;">
-	    <div>Ph.D. period (¥ 20,000).</div>	
-            <div style="margin-right: 2px;">Sep. 2025</div>
-        </div>
-	</li>
-	<li>
-        National Scholarship of China / 国家奖学金 <br>
-        <div style="display: flex; justify-content: space-between; font-style: italic;">
-	    <div>Master period (¥ 20,000).</div>	
-            <div style="margin-right: 2px;">Nov. 2021</div>
-        </div>
-	</li>
-	<li>
-        National Scholarship of China / 国家奖学金 <br>
-        <div style="display: flex; justify-content: space-between; font-style: italic;">
-	    <div>Undergraduate period (¥ 8,000).</div>
-            <div style="margin-right: 2px;">Nov. 2018</div>
-        </div>
-	</li>
-</ul>	
 
-<div id="footer">
-	<div id="footer-text" style="text-align: center;">
-		© Yuan Zhang | Last updated: Sep. 30, 2026
-	</div>
-</div>
+        <div class="avatar-wrap">
+          <img src="fig/zy4.jpg" alt="Portrait of Yuan Zhang" />
+        </div>
+      </div>
 
+      <div class="bio-block">
+        <div class="section-header">
+          <h2>Bio</h2>
+        </div>
+        <p>
+          Yuan Zhang is a Ph.D. candidate at <a href="https://cfcs.pku.edu.cn/english/" target="_blank" rel="noopener">CFCS, Peking University</a>, advised by Prof. <a href="https://idm.pku.edu.cn/en/info/1009/1051.htm" target="_blank" rel="noopener">Shanghang Zhang</a> and Prof. <a href="https://www.kuancheng88.com/" target="_blank" rel="noopener">Kuan Cheng</a>. Previously, he received his M.Eng. degree from <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a> and B.Eng. degree from <a href="https://en.hhu.edu.cn/" target="_blank" rel="noopener">Hohai University</a>. He has previously interned at SenseTime Research, Alibaba (DAMO Academy), ByteDance (Seed Foundation Model), and UC Berkeley (BAIR).
+        </p>
+        <div class="interests-section">
+          <div class="interests-label">Research Interests</div>
+          <ul class="exp-topics interests-topics">
+            <li>
+              <span class="exp-topic-text">Efficient AI</span>
+              <span class="exp-outputs">
+                <span class="interest-chip">KD</span>
+                <span class="interest-chip">Pruning</span>
+                <span class="interest-chip">Quantization</span>
+                <span class="interest-chip">Data Selection</span>
+                <span class="interest-chip">Self-Play</span>
+              </span>
+            </li>
+            <li>
+              <span class="exp-topic-text">Multimodal Large Language Models</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREPRINTS / FEATURED NEW WORK -->
+    <section class="section" id="preprints">
+      <div class="section-header">
+        <h2>Manuscripts</h2>
+        <span class="section-sub">Latest technical reports</span>
+      </div>
+
+      <div class="pub-list">
+        <!-- RuleZero (Featured New Work) -->
+        <article class="pub-card pub-featured">
+          <div class="pub-top">
+            <span class="badge badge-preprint">Preprint</span>
+            <span class="badge badge-new">New</span>
+          </div>
+          <h3 class="pub-title">RuleZero: Rule-First Self-Play for Visual Reasoning</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Junwen Pan, Qizhe Zhang, Tao Huang, Jinchang Xu, Kuan Cheng, Chang Liu, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line">
+            <em>Rule-first self-improvement for VLMs with zero external images or pseudo-labels, Modality Mirror Views, and Visual Bridging Reward.</em>
+          </p>
+          <div class="pub-actions">
+            <a href="https://yuanzhang.cc/RuleZero/" target="_blank" rel="noopener" class="act-btn act-primary">Project Page ↗</a>
+            <a href="https://github.com/Gumpest/RuleZero" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-rulezero" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-rulezero" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@article{zhang2026rulezero,
+  title   = {RuleZero: Rule-First Self-Play for Visual Reasoning},
+  author  = {Zhang, Yuan and Pan, Junwen and Zhang, Qizhe and Huang, Tao and Xu, Jinchang and Cheng, Kuan and Liu, Chang and Zhang, Shanghang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+          </div>
+        </article>
+
+        <!-- DAMO-YOLO -->
+        <!-- <article class="pub-card">
+          <div class="pub-top">
+            <span class="badge badge-preprint">arXiv · 2022</span>
+          </div>
+          <h3 class="pub-title">DAMO-YOLO: A Report on Real-Time Object Detection Design</h3>
+          <p class="pub-authors">
+            Xianzhe Xu*, Yiqi Jiang*, Weihua Chen*, Yilun Huang*, <strong>Yuan Zhang*</strong>, Xiuyu Sun
+          </p>
+          <p class="pub-venue-line"><em>arXiv preprint arXiv:2211.15444</em>, 2022.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2211.15444.pdf" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/tinyvision/DAMO-YOLO" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <a href="https://www.bilibili.com/video/BV1hW4y1g7za/" target="_blank" rel="noopener" class="act-btn">Video</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-damoyolo" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-damoyolo" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@article{xu2022damoyolo,
+  title   = {DAMO-YOLO: A Report on Real-Time Object Detection Design},
+  author  = {Xu, Xianzhe and Jiang, Yiqi and Chen, Weihua and Huang, Yilun and Zhang, Yuan and Sun, Xiuyu},
+  journal = {arXiv preprint arXiv:2211.15444},
+  year    = {2022}
+}</pre>
+          </div>
+        </article> -->
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="section-header">
+        <h2>Selected Publications</h2>
+      </div>
+
+      <div class="venue-summary" aria-label="First-author venue summary">
+        <span class="summary-label">First-author:</span>
+        <span class="venue-chip chip-journal">T-PAMI <span>×2</span></span>
+        <span class="venue-chip">NeurIPS <span>×1</span></span>
+        <span class="venue-chip">ICML <span>×1</span></span>
+        <span class="venue-chip">CVPR <span>×1</span></span>
+        <span class="venue-chip">ECCV <span>×1</span></span>
+        <span class="venue-chip">ACM MM <span>×2</span></span>
+      </div>
+
+      <div class="filter-bar" id="pubFilterBar" role="tablist" aria-label="Filter publications">
+        <button type="button" class="filter-btn active" data-filter="all">All <span class="f-count"></span></button>
+        <button type="button" class="filter-btn" data-filter="first">First Author <span class="f-count"></span></button>
+        <button type="button" class="filter-btn" data-filter="VLM">Vision-Language Models <span class="f-count"></span></button>
+        <button type="button" class="filter-btn" data-filter="KD">Knowledge Distillation <span class="f-count"></span></button>
+      </div>
+
+      <div class="pub-list" id="pubList">
+        <!-- J1 -->
+        <article class="pub-card" data-first="true" data-category="VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-journal pub-idx">J1</span>SparseVLM+: Visual Token Sparsification with Improved Text-Visual Attention Pattern</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Junpeng Ma, Qizhe Zhang, Chun-Kai Fan, Wenzhao Zheng, Kuan Cheng, Jiwen Lu, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> (<strong>T-PAMI</strong>), 2026.</p>
+          <div class="pub-actions">
+            <a href="https://www.researchgate.net/publication/398766915_SparseVLM_Visual_Token_Sparsification_with_Improved_Text-Visual_Attention_Pattern" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/SparseVLMs" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-j1" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-j1" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@article{zhang2026sparsevlmplus,
+  title   = {SparseVLM+: Visual Token Sparsification with Improved Text-Visual Attention Pattern},
+  author  = {Zhang, Yuan and Ma, Junpeng and Zhang, Qizhe and Fan, Chun-Kai and Zheng, Wenzhao and Cheng, Kuan and Lu, Jiwen and Zhang, Shanghang},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence (T-PAMI)},
+  year    = {2026}
+}</pre>
+          </div>
+        </article>
+
+        <!-- J2 -->
+        <article class="pub-card" data-first="true" data-category="KD">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-journal pub-idx">J2</span>FreeKD+: A Frequency Knowledge Distillation Framework for Dense Prediction</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Tao Huang, Gaole Dai, Jiaming Liu, Wenzhao Zheng, Jiwen Lu, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> (<strong>T-PAMI</strong>), 2026.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2311.12079.pdf" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/FreeKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-j2" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-j2" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@article{zhang2026freekdplus,
+  title   = {FreeKD+: A Frequency Knowledge Distillation Framework for Dense Prediction},
+  author  = {Zhang, Yuan and Huang, Tao and Dai, Gaole and Liu, Jiaming and Zheng, Wenzhao and Lu, Jiwen and Zhang, Shanghang},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence (T-PAMI)},
+  year    = {2026}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C1 -->
+        <article class="pub-card" data-first="true" data-category="VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C1</span>ZoomV: Temporal Zoom-in for Efficient Long Video Understanding</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Junwen Pan, Rui Zhang, Xin Wan, Qizhe Zhang, Ming Lu, Qi She, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>ACM International Conference on Multimedia</em> (<strong>ACM MM</strong>), 2026.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2504.01407" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c1" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c1" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2026zoomv,
+  title     = {ZoomV: Temporal Zoom-in for Efficient Long Video Understanding},
+  author    = {Zhang, Yuan and Pan, Junwen and Zhang, Rui and Wan, Xin and Zhang, Qizhe and Lu, Ming and She, Qi and Zhang, Shanghang},
+  booktitle = {Proceedings of the ACM International Conference on Multimedia (ACM MM)},
+  year      = {2026}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C2 -->
+        <article class="pub-card" data-first="true" data-category="VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C2</span>AutoV: Loss-Oriented Ranking for Visual Prompt Retrieval in LVLMs</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Chun-Kai Fan, Sicheng Yu, Junwen Pan, Tao Huang, Ming Lu, Kuan Cheng, Qi She, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>European Conference on Computer Vision</em> (<strong>ECCV</strong>), 2026.</p>
+          <div class="pub-actions">
+            <a href="https://www.arxiv.org/pdf/2506.16112" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/AutoV" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c2" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c2" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2026autov,
+  title     = {AutoV: Loss-Oriented Ranking for Visual Prompt Retrieval in LVLMs},
+  author    = {Zhang, Yuan and Fan, Chun-Kai and Yu, Sicheng and Pan, Junwen and Huang, Tao and Lu, Ming and Cheng, Kuan and She, Qi and Zhang, Shanghang},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C3 -->
+        <article class="pub-card" data-first="true" data-category="VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C3</span>SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Chun-Kai Fan, Junpeng Ma,
+            <button type="button" class="more-authors-btn" data-short="+7 more authors" data-full="Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer" data-expanded="false">+7 more authors</button>,
+            Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>International Conference on Machine Learning</em> (<strong>ICML</strong>), 2025.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2410.04417" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/SparseVLMs" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <a href="https://news.panasonic.com/global/zh-CHS/press/en250704-2" target="_blank" rel="noopener" class="act-btn">Panasonic Press</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c3" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c3" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2025sparsevlm,
+  title     = {SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference},
+  author    = {Zhang, Yuan and Fan, Chun-Kai and Ma, Junpeng and Zheng, Wenzhao and Huang, Tao and Cheng, Kuan and Gudovskiy, Denis and Okuno, Tomoyuki and Nakata, Yohei and Keutzer, Kurt and Zhang, Shanghang},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2025}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C4 -->
+        <article class="pub-card" data-first="true" data-category="VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C4</span>Unveiling the Tapestry of Consistency in Large Vision-Language Models</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Fei Xiao, Tao Huang,
+            <button type="button" class="more-authors-btn" data-short="+6 more authors" data-full="Chun-Kai Fan, Hongyuan Dong, Jiawen Li, Jiacong Wang, Kuan Cheng, Shanghang Zhang" data-expanded="false">+6 more authors</button>,
+            Haoyuan Guo
+          </p>
+          <p class="pub-venue-line"><em>Advances in Neural Information Processing Systems</em> (<strong>NeurIPS</strong>), 2024.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2405.14156" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/foundation-multimodal-models/ConBench" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <a href="https://www.bilibili.com/video/BV1E6mtYTEzu/" target="_blank" rel="noopener" class="act-btn">Video</a>
+            <a href="https://seed.bytedance.com/en/public_papers/unveiling-the-tapestry-of-consistency-in-large-vision-language-models?view_from=research" target="_blank" rel="noopener" class="act-btn">ByteDance Seed Press</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c4" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c4" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2024conbench,
+  title     = {Unveiling the Tapestry of Consistency in Large Vision-Language Models},
+  author    = {Zhang, Yuan and Xiao, Fei and Huang, Tao and Fan, Chun-Kai and Dong, Hongyuan and Li, Jiawen and Wang, Jiacong and Cheng, Kuan and Zhang, Shanghang and Guo, Haoyuan},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C5 -->
+        <article class="pub-card" data-first="true" data-category="KD">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C5</span>FreeKD: Knowledge Distillation via Semantic Frequency Prompt</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Tao Huang, Jiaming Liu, Tao Jiang, Kuan Cheng, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (<strong>CVPR</strong>), 2024.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2311.12079.pdf" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/FreeKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c5" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c5" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2024freekd,
+  title     = {FreeKD: Knowledge Distillation via Semantic Frequency Prompt},
+  author    = {Zhang, Yuan and Huang, Tao and Liu, Jiaming and Jiang, Tao and Cheng, Kuan and Zhang, Shanghang},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C6 -->
+        <article class="pub-card" data-first="true" data-category="KD">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C6</span>Avatar Knowledge Distillation: Self-ensemble Teacher Paradigm with Uncertainty</h3>
+          <p class="pub-authors">
+            <strong>Yuan Zhang</strong>, Weihua Chen, Yichen Lu, Tao Huang, Xiuyu Sun, Jian Cao
+          </p>
+          <p class="pub-venue-line"><em>ACM International Conference on Multimedia</em> (<strong>ACM MM</strong>), 2023.</p>
+          <div class="pub-actions">
+            <a href="https://dl.acm.org/doi/pdf/10.1145/3581783.3611788" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Gumpest/AvatarKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <a href="https://youtu.be/gzBE7ZdvJiM" target="_blank" rel="noopener" class="act-btn">Video</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c6" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c6" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{zhang2023avatarkd,
+  title     = {Avatar Knowledge Distillation: Self-ensemble Teacher Paradigm with Uncertainty},
+  author    = {Zhang, Yuan and Chen, Weihua and Lu, Yichen and Huang, Tao and Sun, Xiuyu and Cao, Jian},
+  booktitle = {Proceedings of the ACM International Conference on Multimedia (ACM MM)},
+  year      = {2023}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C7 -->
+        <article class="pub-card" data-first="false" data-category="KD">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C7</span>Masked Distillation with Receptive Tokens</h3>
+          <p class="pub-authors">
+            Tao Huang*, <strong>Yuan Zhang*</strong>, Shan You, Fei Wang, Chen Qian, Jian Cao, Chang Xu
+          </p>
+          <p class="pub-venue-line"><em>International Conference on Learning Representations</em> (<strong>ICLR</strong>), 2023.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2205.14589" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/hunto/MasKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <a href="https://www.bilibili.com/video/BV1LM411T7rA" target="_blank" rel="noopener" class="act-btn">Video</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c7" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c7" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{huang2023masked,
+  title     = {Masked Distillation with Receptive Tokens},
+  author    = {Huang, Tao and Zhang, Yuan and You, Shan and Wang, Fei and Qian, Chen and Cao, Jian and Xu, Chang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C8 -->
+        <article class="pub-card" data-first="false" data-category="KD,VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C8</span>Distilling Cross-Modal Knowledge via Feature Disentanglement</h3>
+          <p class="pub-authors">
+            Junhong Liu, <strong>Yuan Zhang</strong>, Tao Huang, Wenchao Xu, Renyu Yang
+          </p>
+          <p class="pub-venue-line"><em>AAAI Conference on Artificial Intelligence</em> (<strong>AAAI</strong>), 2025.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2511.19887" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/Johumliu/FD-CMKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c8" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c8" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{liu2025fdcmkd,
+  title     = {Distilling Cross-Modal Knowledge via Feature Disentanglement},
+  author    = {Liu, Junhong and Zhang, Yuan and Huang, Tao and Xu, Wenchao and Yang, Renyu},
+  booktitle = {AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2025}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C9 -->
+        <article class="pub-card" data-first="false" data-category="KD,VLM">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C9</span>MoVE-KD: Knowledge Distillation for VLMs with Mixture of Visual Encoders</h3>
+          <p class="pub-authors">
+            Jiajun Cao, <strong>Yuan Zhang</strong>, Tao Huang, Ming Lu, Qizhe Zhang, Ruichuan An, Ningning Ma, Shanghang Zhang
+          </p>
+          <p class="pub-venue-line"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (<strong>CVPR</strong>), 2025.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/pdf/2501.01709" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/hey-cjj/MoVE-KD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c9" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c9" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{cao2025movekd,
+  title     = {MoVE-KD: Knowledge Distillation for VLMs with Mixture of Visual Encoders},
+  author    = {Cao, Jiajun and Zhang, Yuan and Huang, Tao and Lu, Ming and Zhang, Qizhe and An, Ruichuan and Ma, Ningning and Zhang, Shanghang},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025}
+}</pre>
+          </div>
+        </article>
+
+        <!-- C10 -->
+        <article class="pub-card" data-first="false" data-category="KD">
+          <h3 class="pub-title pub-title-inline"><span class="badge badge-conf pub-idx">C10</span>Knowledge Diffusion for Distillation</h3>
+          <p class="pub-authors">
+            Tao Huang, <strong>Yuan Zhang</strong>, Mingkai Zheng, Shan You, Fei Wang, Chen Qian, Chang Xu
+          </p>
+          <p class="pub-venue-line"><em>Advances in Neural Information Processing Systems</em> (<strong>NeurIPS</strong>), 2023.</p>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2305.15712" target="_blank" rel="noopener" class="act-btn">PDF</a>
+            <a href="https://github.com/hunto/DiffKD" target="_blank" rel="noopener" class="act-btn">Code</a>
+            <button type="button" class="act-btn" data-bib-toggle="bib-c10" aria-expanded="false">BibTeX</button>
+          </div>
+          <div class="bib-drawer" id="bib-c10" hidden>
+            <div class="bib-drawer-top"><span>BibTeX</span><button type="button" class="bib-copy-btn">Copy</button></div>
+            <pre class="bib-pre mono">@inproceedings{huang2023diffkd,
+  title     = {Knowledge Diffusion for Distillation},
+  author    = {Huang, Tao and Zhang, Yuan and Zheng, Mingkai and You, Shan and Wang, Fei and Qian, Chen and Xu, Chang},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <h2>Research Experience</h2>
+      </div>
+
+      <div class="exp-list">
+        <div class="exp-card">
+          <div>
+            <div class="exp-org">
+              <a href="https://www.bytedance.com/en/" target="_blank" rel="noopener">ByteDance Data</a>
+              <span class="exp-location">Beijing, China</span>
+            </div>
+            <div class="exp-meta">
+              <span>Research Intern · Advisor: Qi She</span>
+              <span class="exp-date mono">Jan. 2025 – Dec. 2026</span>
+            </div>
+            <ul class="exp-topics">
+              <li>
+                <span class="exp-topic-text">Visual Prompt of Vision-Language Models</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://www.arxiv.org/pdf/2506.16112" target="_blank" rel="noopener">AutoV</a>
+                </span>
+              </li>
+              <li>
+                <span class="exp-topic-text">Efficient Long Video Understanding</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://arxiv.org/pdf/2504.01407" target="_blank" rel="noopener">ZoomV</a>
+                </span>
+              </li>
+              <li>
+                <span class="exp-topic-text">Self-Play of Vision-Language Models</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://yuanzhang.cc/RuleZero/" target="_blank" rel="noopener">RuleZero</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="exp-logo-box">
+            <img src="fig/bytedance.png" alt="ByteDance logo" class="logo-bytedance" />
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div>
+            <div class="exp-org">
+              <a href="https://bair.berkeley.edu/" target="_blank" rel="noopener">Berkeley Artificial Intelligence Research Lab (BAIR)</a>
+              <span class="exp-location">California, USA</span>
+            </div>
+            <div class="exp-meta">
+              <span>Remote Research Intern · Advisor: <a href="https://wzzheng.net/" target="_blank" rel="noopener">Wenzhao Zheng</a></span>
+              <span class="exp-date mono">Sep. 2024 – Dec. 2024</span>
+            </div>
+            <ul class="exp-topics">
+              <li>
+                <span class="exp-topic-text">Visual Token Pruning of Vision-Language Models</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://arxiv.org/pdf/2410.04417" target="_blank" rel="noopener">SparseVLM</a>
+                  <a class="exp-output" href="https://www.researchgate.net/publication/398766915_SparseVLM_Visual_Token_Sparsification_with_Improved_Text-Visual_Attention_Pattern" target="_blank" rel="noopener">SparseVLM+</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="exp-logo-box">
+            <img src="fig/BAIR_Logo_BlueType_Tag.png" alt="UC Berkeley BAIR logo" class="logo-bair" />
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div>
+            <div class="exp-org">
+              <a href="https://team.doubao.com/en/" target="_blank" rel="noopener">ByteDance Seed Foundation Model</a>
+              <span class="exp-location">Beijing, China</span>
+            </div>
+            <div class="exp-meta">
+              <span>Researcher · Advisor: Xun Zhou</span>
+              <span class="exp-date mono">Jul. 2023 – Jul. 2024</span>
+            </div>
+            <ul class="exp-topics">
+              <li>
+                <span class="exp-topic-text">Douyin Ad Recommendations</span>
+              </li>
+              <li>
+                <span class="exp-topic-text">Consistency of Vision-Language Models</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://arxiv.org/abs/2405.14156" target="_blank" rel="noopener">ConBench</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="exp-logo-box">
+            <img src="fig/seed.jpg" alt="ByteDance Seed logo" class="logo-seed" />
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div>
+            <div class="exp-org">
+              <a href="https://damo.alibaba.com/?lang=en" target="_blank" rel="noopener">Alibaba DAMO Academy</a>
+              <span class="exp-location">Beijing, China</span>
+            </div>
+            <div class="exp-meta">
+              <span>Research Intern · Advisor: <a href="https://scholar.google.com/citations?user=pc57Xd4AAAAJ&hl=en" target="_blank" rel="noopener">Xiuyu Sun</a></span>
+              <span class="exp-date mono">Jun. 2022 – Feb. 2023</span>
+            </div>
+            <ul class="exp-topics">
+              <li>
+                <span class="exp-topic-text">Efficient Object Detection</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://arxiv.org/pdf/2211.15444.pdf" target="_blank" rel="noopener">DAMO-YOLO</a>
+                </span>
+              </li>
+              <li>
+                <span class="exp-topic-text">Knowledge Distillation</span>
+                <span class="exp-outputs">
+                  <a class="exp-output" href="https://dl.acm.org/doi/pdf/10.1145/3581783.3611788" target="_blank" rel="noopener">AvatarKD</a>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="exp-logo-box">
+            <img src="fig/DAMO.png" alt="Alibaba DAMO Academy logo" class="logo-damo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC SERVICES -->
+    <section class="section" id="services">
+      <div class="section-header">
+        <h2>Academic Services</h2>
+      </div>
+
+      <div class="services-card">
+        <div>
+          <div class="award-title">Conference Reviewer</div>
+          <ul class="conf-list">
+            <li>CVPR (2024, 2025, 2026, 2027), ECCV (2024, 2026), ICCV (2025)</li>
+            <li>NeurIPS (2024, 2025, 2026), ICML (2025, 2026, 2027), ICLR (2025, 2026, 2027)</li>
+            <li>AAAI (2026, 2027), AISTATS (2025, 2026, 2027), WACV (2026, 2027)</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="award-title">Journal Reviewer</div>
+          <p class="journal-list">
+            TPAMI, IJCV, TIP, TMLR, PR, TMM, TCSVT, TNNLS, ToN, IMAVIS
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONORS & AWARDS -->
+    <section class="section" id="awards">
+      <div class="section-header">
+        <h2>Honors &amp; Awards</h2>
+      </div>
+
+      <div class="awards-list">
+        <div class="award-row">
+          <div>
+            <div class="award-title">NSFC Young Student Basic Research Program <span class="award-cn">国家自然科学基金青年学生基础研究项目（博士研究生）</span></div>
+            <div class="award-detail">Ph.D. period (¥ 300,000)</div>
+          </div>
+          <span class="award-date">Dec. 2026</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">Hunyuan Fellowship <span class="award-cn">混元学者，中国电子学会-腾讯博士生科研激励计划</span></div>
+            <div class="award-detail">Tencent · Ph.D. period (¥ 100,000)</div>
+          </div>
+          <span class="award-date">Jul. 2026</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">National Scholarship of China <span class="award-cn">国家奖学金</span></div>
+            <div class="award-detail">Master period (¥ 20,000)</div>
+          </div>
+          <span class="award-date">Nov. 2021</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">National Scholarship of China <span class="award-cn">国家奖学金</span></div>
+            <div class="award-detail">Undergraduate period (¥ 8,000)</div>
+          </div>
+          <span class="award-date">Nov. 2018</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">Xiaomi Cup Top 10 Academic Stars <span class="award-cn">院设小米杯“学术十杰”</span></div>
+            <div class="award-detail">Xiaomi · Ph.D. period (¥ 10,000)</div>
+          </div>
+          <span class="award-date">Nov. 2026</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">Baidu Scholarship <span class="award-cn">院设百度奖学金</span></div>
+            <div class="award-detail">Baidu · Ph.D. period (¥ 20,000)</div>
+          </div>
+          <span class="award-date">Sep. 2026</span>
+        </div>
+
+        <div class="award-row">
+          <div>
+            <div class="award-title">Tencent Scholarship <span class="award-cn">院设腾讯奖学金</span></div>
+            <div class="award-detail">Tencent · Ph.D. period (¥ 20,000)</div>
+          </div>
+          <span class="award-date">Sep. 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITORS -->
+    <section class="section" id="visitors">
+      <div class="section-header">
+        <h2>Visitors</h2>
+      </div>
+      <div class="visitors-stage">
+        <div class="visitors-wrap">
+          <script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=Nacyx0tD_6j8kWDzX23tLUHbtte4PpavJjwKvsKefws"></script>
+        </div>
+        <div class="visitor-counter">
+          <span class="counter-dot" aria-hidden="true"></span>
+          <span>Total Visitors: <strong id="busuanzi_value_site_uv">—</strong></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© Yuan Zhang · CFCS, Peking University</span>
+      <span>Last updated: Dec. 2026</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="https://events.vercount.one/js"></script>
+  <script src="main.js?v=2"></script>
 </body>
-
-<script>
-    var coll = document.getElementsByClassName("collapsible");
-    var i;
-
-    for (i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var content = this.nextElementSibling;
-            if (content.style.display === "block") {
-            content.style.display = "none";
-            } else {
-            content.style.display = "block";
-            }
-        });
-    }
-</script>
-
-<script>
-function toggleAuthors(el) {
-  const expanded = el.dataset.expanded === "true";
-
-  el.textContent = expanded
-    ? el.dataset.short
-    : el.dataset.full;
-
-  el.dataset.expanded = String(!expanded);
-}
-</script>
-
-
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
