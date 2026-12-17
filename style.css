@@ -365,7 +365,7 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 .interests-section {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed var(--border);
 }
 
 .interests-label {
@@ -527,7 +527,7 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 #pubList .pub-card {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border);
   border-radius: 0;
   padding: 15px 0;
   box-shadow: none;
@@ -750,7 +750,7 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 .exp-card {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border);
   border-radius: 0;
   padding: 16px 0;
   box-shadow: none;
@@ -943,7 +943,7 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 .award-row {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border);
   border-radius: 0;
   padding: 13px 0;
   display: flex;
