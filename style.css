@@ -362,6 +362,15 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
   line-height: 1.72;
 }
 
+.bio-block p + p {
+  margin-top: 10px;
+}
+
+.bio-block strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .interests-section {
   margin-top: 16px;
   padding-top: 16px;
