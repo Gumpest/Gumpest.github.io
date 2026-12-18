@@ -4,29 +4,29 @@
    ========================================================================== */
 
 :root {
-  --bg: #f8f9fb;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --surface-subtle: #f2f4f8;
-  --border: #e5e8f0;
-  --border-strong: #cfd5e3;
+  --surface-subtle: #f2f1ea;
+  --border: #e5e3d9;
+  --border-strong: #d1cec2;
 
-  --text: #151822;
-  --text-secondary: #434a5c;
-  --text-muted: #70788c;
-  --text-dim: #949cb0;
+  --text: #1b2220;
+  --text-secondary: #434d4a;
+  --text-muted: #6c7773;
+  --text-dim: #929c98;
 
-  --accent: #27539a;
-  --accent-hover: #1b3d75;
-  --accent-soft: rgba(39, 83, 154, 0.085);
-  --accent-border: rgba(39, 83, 154, 0.24);
+  --accent: #2b6251;
+  --accent-hover: #1e4b3d;
+  --accent-soft: rgba(43, 98, 81, 0.09);
+  --accent-border: rgba(43, 98, 81, 0.24);
 
-  --journal: #1c7c68;
-  --journal-soft: rgba(28, 124, 104, 0.1);
-  --new-accent: #7a4ea8;
-  --new-soft: rgba(122, 78, 168, 0.1);
+  --journal: #2b6251;
+  --journal-soft: rgba(43, 98, 81, 0.11);
+  --new-accent: #6c5296;
+  --new-soft: rgba(108, 82, 150, 0.1);
 
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.06);
+  --shadow-sm: 0 1px 2px rgba(27, 34, 32, 0.04);
+  --shadow-md: 0 8px 24px rgba(27, 34, 32, 0.06);
 
   --font-display: "Google Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
   --font-sans: "Google Sans Text", "Google Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
@@ -127,88 +127,87 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 }
 
 /* ==========================================================================
-   Top Sticky Navigation
+   Floating Centered Pill Navigation
    ========================================================================== */
 .topbar {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 24px;
-  height: 58px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
+  padding: 0 16px;
+  margin-top: 16px;
+  pointer-events: none;
 }
 
-.brand {
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--text);
+.pill-nav {
+  pointer-events: auto;
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-}
-
-.brand:hover {
-  text-decoration: none;
-  color: var(--accent);
-}
-
-.brand-cn {
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-.nav-right {
-  display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+.pill-nav::-webkit-scrollbar {
+  display: none;
 }
 
-.nav-links a {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  font-weight: 450;
+.pill-nav a {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
 }
 
-.nav-links a:hover {
+.pill-nav a:hover {
   color: var(--text);
+  background: var(--surface-subtle);
   text-decoration: none;
+}
+
+.pill-nav a.active {
+  background: var(--journal-soft);
+  color: var(--journal);
+  font-weight: 600;
+}
+
+.pill-nav-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
 }
 
 .theme-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  flex-shrink: 0;
   transition: all var(--ease);
 }
 
 .theme-btn:hover {
-  border-color: var(--border-strong);
+  background: var(--surface-subtle);
   color: var(--text);
 }
 
@@ -294,10 +293,41 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 }
 
 .social-row {
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.social-icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.social-icon-btn:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1.5px);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .social-icon-btn {
+  background: #ffffff;
 }
 
 .social-pill {
@@ -342,7 +372,7 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 28%;
+  object-position: center;
 }
 
 /* Bio & Interests */
@@ -432,6 +462,69 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
 .section-sub {
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.pub-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scholar-link {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--journal);
+  border-bottom: 1px solid color-mix(in srgb, var(--journal) 55%, transparent);
+  padding-bottom: 1px;
+  line-height: 1.2;
+  transition: opacity var(--ease);
+}
+
+.scholar-link:hover {
+  color: var(--journal);
+  opacity: 0.78;
+  text-decoration: none;
+}
+
+.cite-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.73rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: opacity var(--ease);
+}
+
+.cite-badge:hover {
+  opacity: 0.88;
+  text-decoration: none;
+}
+
+.cite-badge-label {
+  background: #555963;
+  color: #ffffff;
+  padding: 5px 8px;
+}
+
+.cite-badge-val {
+  background: #2e6b58;
+  color: #ffffff;
+  padding: 5px 8px;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .cite-badge-label {
+  background: #3d3c4a;
+}
+
+[data-theme="dark"] .cite-badge-val {
+  background: #237560;
 }
 
 /* First-author venue summary pills */
@@ -764,9 +857,36 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
   padding: 16px 0;
   box-shadow: none;
   display: grid;
-  grid-template-columns: 1fr 168px;
-  gap: 20px;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.exp-icon {
+  width: 38px;
+  height: 38px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 4px;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.exp-icon-svg {
+  padding: 0;
+}
+
+.exp-icon svg,
+.exp-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .exp-card:first-child {
@@ -1096,7 +1216,10 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
    Responsive
    ========================================================================== */
 @media (max-width: 720px) {
-  .nav-links { display: none; }
+  .pill-nav a {
+    font-size: 0.8rem;
+    padding: 6px 11px;
+  }
 
   .hero { padding: 28px 0 18px; }
 
@@ -1117,13 +1240,14 @@ h1, h2, h3, .brand, .profile-name, .pub-title, .exp-org, .award-title {
   }
 
   .exp-card {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
   }
 
-  .exp-logo-box {
-    width: 136px;
-    height: 50px;
+  .exp-icon,
+  .exp-icon svg {
+    width: 34px;
+    height: 34px;
   }
 
   .award-row {

@@ -29,6 +29,39 @@
     });
   }
 
+  // 2b. Floating Pill Nav Scroll-Spy & Click Highlight
+  const navAnchors = Array.from(document.querySelectorAll(".pill-nav a[href^='#']"));
+  if (navAnchors.length) {
+    const sections = navAnchors
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function setActiveNav(id) {
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+      });
+    }
+
+    navAnchors.forEach((a) => {
+      a.addEventListener("click", () => {
+        const id = a.getAttribute("href").slice(1);
+        setActiveNav(id);
+      });
+    });
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActiveNav(entry.target.id);
+          });
+        },
+        { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
+      );
+      sections.forEach((sec) => io.observe(sec));
+    }
+  }
+
   // 3. Copy email button
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   if (copyEmailBtn) {
@@ -110,7 +143,20 @@
     });
   });
 
-  // 7. Interactive 3D Dotted Rotating Globe (Visitors)
+  // 7. Load Google Scholar citation count from citations.json
+  const citeEl = document.getElementById("scholarCitations");
+  if (citeEl) {
+    fetch("citations.json?t=" + Math.floor(Date.now() / 3600000))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.citations !== undefined && d.citations !== null && String(d.citations).trim() !== "") {
+          citeEl.textContent = String(d.citations);
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 8. Interactive 3D Dotted Rotating Globe (Visitors)
   const canvas = document.getElementById("visitorGlobe");
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");

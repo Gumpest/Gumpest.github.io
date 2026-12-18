@@ -1,0 +1,48 @@
+name: Update Google Scholar Citations
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Every Monday at 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-citations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Google Scholar citations
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          from datetime import date
+
+          scholar_id = "dXj1WskAAAAJ"
+          url = f"https://scholar.google.com/citations?user={scholar_id}&hl=en"
+          req = urllib.request.Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          })
+          html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+          m = re.search(r'<td class="gsc_rsb_std">(\d+)</td>', html)
+          if not m:
+              raise SystemExit("Could not parse citation count from Google Scholar")
+          count = int(m.group(1))
+          data = {"scholar_id": scholar_id, "citations": count, "updated": date.today().isoformat()}
+          with open("citations.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          print("Updated citations:", count)
+          PY
+
+      - name: Commit updated citations.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet citations.json || (
+            git add citations.json
+            git commit -m "chore: update Google Scholar citation count"
+            git push
+          )

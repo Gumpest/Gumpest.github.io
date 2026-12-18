@@ -11,33 +11,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,600,700|Google+Sans+Text:400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=22" />
   <script>var clicky_site_ids = clicky_site_ids || []; clicky_site_ids.push(101296995);</script>
   <script async src="//static.getclicky.com/js"></script>
 </head>
 <body>
-  <!-- Sticky Minimal Topbar -->
+  <!-- Floating Centered Pill Navigation -->
   <header class="topbar" id="top">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <span>Yuan Zhang</span>
-        <span class="brand-cn">张袁</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#preprints">Preprints</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-          <a href="#services">Services</a>
-          <a href="#awards">Awards</a>
-        </nav>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-      </div>
-    </div>
+    <nav class="pill-nav" aria-label="Primary navigation">
+      <a href="#about" class="active">About</a>
+      <a href="#preprints">Manuscripts</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
+      <a href="#awards">Awards</a>
+      <span class="pill-nav-sep" aria-hidden="true"></span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </nav>
   </header>
 
   <main class="container">
@@ -47,7 +40,7 @@
         <div class="profile-info">
           <div class="profile-name-row">
             <h1 class="profile-name">Yuan Zhang</h1>
-            <span class="profile-cn">张袁</span>
+            <!-- <span class="profile-cn">张袁</span> -->
           </div>
           <p class="profile-role">
             Ph.D. Candidate<br />
@@ -59,35 +52,29 @@
           </div>
 
           <div class="social-row">
-            <a class="social-pill" href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
-              <span>Google Scholar</span>
+            <a class="social-icon-btn" href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+              <img src="fig/google_scholar.png" alt="Google Scholar" />
             </a>
-            <a class="social-pill" href="https://github.com/Gumpest" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-              <span>GitHub</span>
+            <a class="social-icon-btn" href="https://github.com/Gumpest" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+              <img src="fig/github.png" alt="GitHub" />
             </a>
-            <a class="social-pill" href="https://x.com/YuanZhang_PKU" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span>X / Twitter</span>
+            <a class="social-icon-btn" href="https://x.com/YuanZhang_PKU" target="_blank" rel="noopener" title="X" aria-label="X">
+              <img src="fig/X.png" alt="X" />
             </a>
           </div>
         </div>
 
         <div class="avatar-wrap">
-          <img src="fig/zy4.jpg" alt="Portrait of Yuan Zhang" />
+          <img src="fig/zy5.jpg" alt="Portrait of Yuan Zhang" />
         </div>
       </div>
 
       <div class="bio-block">
         <div class="section-header">
-          <h2>Bio</h2>
+          <h2>Biography</h2>
         </div>
         <p>
-          Yuan Zhang is a Ph.D. candidate at <a href="https://cfcs.pku.edu.cn/english/" target="_blank" rel="noopener">CFCS, Peking University</a>, advised by Prof. <a href="https://idm.pku.edu.cn/en/info/1009/1051.htm" target="_blank" rel="noopener">Shanghang Zhang</a> and Prof. <a href="https://www.kuancheng88.com/" target="_blank" rel="noopener">Kuan Cheng</a>. Previously, he received his M.Eng. degree from <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a> and B.Eng. degree from <a href="https://en.hhu.edu.cn/" target="_blank" rel="noopener">Hohai University</a>. He has previously interned at SenseTime Research, Alibaba (DAMO Academy), ByteDance (Seed Foundation Model), and UC Berkeley (BAIR).
-        </p>
-        <p>
-          His research focuses on <strong>Efficient AI</strong>—spanning knowledge distillation, pruning, quantization, data selection, and self-play—and <strong>Multimodal Large Language Models</strong>, aiming to build faster, more reliable, and self-improving multimodal reasoning systems.
+          Yuan Zhang is a Ph.D. candidate at <a href="https://cfcs.pku.edu.cn/english/" target="_blank" rel="noopener">CFCS, Peking University</a>, advised by Prof. <a href="https://idm.pku.edu.cn/en/info/1009/1051.htm" target="_blank" rel="noopener">Shanghang Zhang</a> and Prof. <a href="https://www.kuancheng88.com/" target="_blank" rel="noopener">Kuan Cheng</a>. Previously, he received his M.Eng. degree from <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a> and B.Eng. degree from <a href="https://en.hhu.edu.cn/" target="_blank" rel="noopener">Hohai University</a>. He has previously interned at SenseTime Research, Alibaba (DAMO Academy), ByteDance (Seed Foundation Model), and UC Berkeley (BAIR). His research focuses on <strong>Efficient AI</strong>, <strong>Vision-language Models (VLMs)</strong>, and <strong>Recursive Self-improvement (RSI)</strong> for intelligent systems that perceive, reason, and evolve autonomously.
         </p>
       </div>
     </section>
@@ -96,7 +83,6 @@
     <section class="section" id="preprints">
       <div class="section-header">
         <h2>Manuscripts</h2>
-        <span class="section-sub">Latest technical reports</span>
       </div>
 
       <div class="pub-list">
@@ -163,6 +149,13 @@
     <section class="section" id="publications">
       <div class="section-header">
         <h2>Selected Publications</h2>
+        <div class="pub-header-right">
+          <a class="scholar-link" href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a class="cite-badge" href="https://scholar.google.com/citations?user=dXj1WskAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar Citations">
+            <span class="cite-badge-label">Citations</span>
+            <span class="cite-badge-val" id="scholarCitations">—</span>
+          </a>
+        </div>
       </div>
 
       <div class="venue-summary" aria-label="First-author venue summary">
@@ -477,6 +470,15 @@
 
       <div class="exp-list">
         <div class="exp-card">
+          <div class="exp-icon exp-icon-svg" aria-hidden="true">
+            <!-- ByteDance 4-bar vector emblem -->
+            <svg viewBox="0 0 36 36" fill="none">
+              <polygon points="8,9 11.6,10.2 11.6,25.2 8,26.4" fill="#2F5CD4"/>
+              <polygon points="13.8,14.8 17.4,15.9 17.4,26.2 13.8,27.2" fill="#3282F6"/>
+              <polygon points="19.6,13.0 23.2,11.9 23.2,24.1 19.6,23.0" fill="#12B5C9"/>
+              <polygon points="25.4,8.6 29.0,9.8 29.0,26.8 25.4,28.0" fill="#63DFD2"/>
+            </svg>
+          </div>
           <div>
             <div class="exp-org">
               <a href="https://www.bytedance.com/en/" target="_blank" rel="noopener">ByteDance Data</a>
@@ -507,12 +509,13 @@
               </li>
             </ul>
           </div>
-          <div class="exp-logo-box">
-            <img src="fig/bytedance.png" alt="ByteDance logo" class="logo-bytedance" />
-          </div>
         </div>
 
         <div class="exp-card">
+          <div class="exp-icon" aria-hidden="true">
+            <!-- Authentic UC Berkeley BAIR circuit-bear mark -->
+            <img src="fig/bair_mark.png" alt="UC Berkeley BAIR logo" />
+          </div>
           <div>
             <div class="exp-org">
               <a href="https://bair.berkeley.edu/" target="_blank" rel="noopener">Berkeley Artificial Intelligence Research Lab (BAIR)</a>
@@ -532,12 +535,18 @@
               </li>
             </ul>
           </div>
-          <div class="exp-logo-box">
-            <img src="fig/BAIR_Logo_BlueType_Tag.png" alt="UC Berkeley BAIR logo" class="logo-bair" />
-          </div>
         </div>
 
         <div class="exp-card">
+          <div class="exp-icon exp-icon-svg" aria-hidden="true">
+            <!-- ByteDance 4-bar vector emblem -->
+            <svg viewBox="0 0 36 36" fill="none">
+              <polygon points="8,9 11.6,10.2 11.6,25.2 8,26.4" fill="#2F5CD4"/>
+              <polygon points="13.8,14.8 17.4,15.9 17.4,26.2 13.8,27.2" fill="#3282F6"/>
+              <polygon points="19.6,13.0 23.2,11.9 23.2,24.1 19.6,23.0" fill="#12B5C9"/>
+              <polygon points="25.4,8.6 29.0,9.8 29.0,26.8 25.4,28.0" fill="#63DFD2"/>
+            </svg>
+          </div>
           <div>
             <div class="exp-org">
               <a href="https://team.doubao.com/en/" target="_blank" rel="noopener">ByteDance Seed Foundation Model</a>
@@ -559,12 +568,13 @@
               </li>
             </ul>
           </div>
-          <div class="exp-logo-box">
-            <img src="fig/seed.jpg" alt="ByteDance Seed logo" class="logo-seed" />
-          </div>
         </div>
 
         <div class="exp-card">
+          <div class="exp-icon" aria-hidden="true">
+            <!-- Official Alibaba vector icon (fallback to authentic DAMO seal) -->
+            <img src="https://cdn.simpleicons.org/alibabadotcom/FF6A00" alt="Alibaba logo" onerror="this.onerror=null;this.src='fig/damo_seal.png';" />
+          </div>
           <div>
             <div class="exp-org">
               <a href="https://damo.alibaba.com/?lang=en" target="_blank" rel="noopener">Alibaba DAMO Academy</a>
@@ -588,9 +598,6 @@
                 </span>
               </li>
             </ul>
-          </div>
-          <div class="exp-logo-box">
-            <img src="fig/DAMO.png" alt="Alibaba DAMO Academy logo" class="logo-damo" />
           </div>
         </div>
       </div>
@@ -624,7 +631,7 @@
     <!-- HONORS & AWARDS -->
     <section class="section" id="awards">
       <div class="section-header">
-        <h2>Honors &amp; Awards</h2>
+        <h2>Awards</h2>
       </div>
 
       <div class="awards-list">
@@ -712,6 +719,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script defer src="https://events.vercount.one/js"></script>
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>
