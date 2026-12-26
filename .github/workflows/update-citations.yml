@@ -2,7 +2,7 @@ name: Update Google Scholar Citations
 
 on:
   schedule:
-    - cron: "0 4 * * 1" # Every Monday at 04:00 UTC
+    - cron: "37 6 * * 2,5" # Every Tuesday & Friday at 06:37 UTC (off-peak)
   workflow_dispatch:
 
 permissions:
@@ -12,24 +12,80 @@ jobs:
   update-citations:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch Google Scholar citations
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, re, urllib.request
+          import json, os, re, urllib.error, urllib.parse, urllib.request
           from datetime import date
 
           scholar_id = "dXj1WskAAAAJ"
-          url = f"https://scholar.google.com/citations?user={scholar_id}&hl=en"
-          req = urllib.request.Request(url, headers={
-              "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-          })
-          html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
-          m = re.search(r'<td class="gsc_rsb_std">(\d+)</td>', html)
-          if not m:
-              raise SystemExit("Could not parse citation count from Google Scholar")
-          count = int(m.group(1))
+          count = None
+
+          # 1. Optional: use official SerpApi if SERPAPI_API_KEY secret is configured
+          serpapi_key = os.environ.get("SERPAPI_API_KEY", "").strip()
+          if serpapi_key:
+              try:
+                  params = urllib.parse.urlencode({
+                      "engine": "google_scholar_author",
+                      "author_id": scholar_id,
+                      "api_key": serpapi_key,
+                  })
+                  req = urllib.request.Request(f"https://serpapi.com/search.json?{params}")
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      payload = json.loads(resp.read().decode("utf-8"))
+                  table = payload.get("cited_by", {}).get("table", [])
+                  if table and "citations" in table[0]:
+                      count = int(table[0]["citations"]["all"])
+                      print("Fetched citations via SerpApi:", count)
+              except Exception as e:
+                  print(f"::warning::SerpApi fetch failed ({e}); falling back to Google Scholar page.")
+
+          # 2. Direct fetch from Google Scholar public profile
+          if count is None:
+              url = f"https://scholar.google.com/citations?user={scholar_id}&hl=en"
+              req = urllib.request.Request(url, headers={
+                  "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                  "Accept-Language": "en-US,en;q=0.9",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      html = resp.read().decode("utf-8", "ignore")
+                  m = re.search(r'<td class="gsc_rsb_std">(\d+)</td>', html)
+                  if not m:
+                      print("::warning::Could not parse citation count from Google Scholar; keeping existing citations.json.")
+                      raise SystemExit(0)
+                  count = int(m.group(1))
+              except urllib.error.HTTPError as e:
+                  if e.code in (403, 429):
+                      print(f"::warning::Google Scholar temporarily rate-limited this GitHub runner IP (HTTP {e.code}); keeping existing citations.json until next run.")
+                      raise SystemExit(0)
+                  raise
+              except urllib.error.URLError as e:
+                  print(f"::warning::Network error reaching Google Scholar ({e}); keeping existing citations.json until next run.")
+                  raise SystemExit(0)
+
+          if count is None or count <= 0:
+              print("::warning::Invalid citation count; keeping existing citations.json.")
+              raise SystemExit(0)
+
+          # Only rewrite if count changed (avoid noisy date-only commits)
+          prev = None
+          if os.path.exists("citations.json"):
+              try:
+                  with open("citations.json", "r", encoding="utf-8") as f:
+                      prev = json.load(f).get("citations")
+              except Exception:
+                  prev = None
+
+          if prev == count:
+              print(f"Citation count unchanged ({count}); skipping update.")
+              raise SystemExit(0)
+
           data = {"scholar_id": scholar_id, "citations": count, "updated": date.today().isoformat()}
           with open("citations.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)
