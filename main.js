@@ -146,7 +146,7 @@
   // 7. Load Google Scholar citation count from citations.json
   const citeEl = document.getElementById("scholarCitations");
   if (citeEl) {
-    fetch("citations.json?t=" + Math.floor(Date.now() / 3600000))
+    fetch("citations.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d && d.citations !== undefined && d.citations !== null && String(d.citations).trim() !== "") {
